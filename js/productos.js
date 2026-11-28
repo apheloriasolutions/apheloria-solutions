@@ -24,6 +24,10 @@ const url = ruta => encodeURI(ruta);
 // de su tamaño real para que no se note la pérdida de calidad.
 const medida = foto => `max-width:min(100%, ${(foto.px?.[0] || 400) * 2}px)`;
 
+// Ancho y alto reales en la etiqueta: el navegador reserva el hueco antes de que llegue
+// la foto y la rejilla no da saltos mientras se carga.
+const dims = foto => foto.px ? ` width="${foto.px[0]}" height="${foto.px[1]}"` : '';
+
 // ── Dónde estamos ──
 function resolver(ruta) {
   const partes = ruta.split('/').filter(Boolean);
@@ -57,9 +61,10 @@ function miga(cadena, actual) {
 
 function tarjeta(enlace, foto, nombre, meta) {
   // Las fotos de producto van recortadas sobre blanco y se dejan a su tamaño; las de
-  // ambiente son fotografías y llenan la tarjeta.
+  // ambiente son fotografías y llenan la tarjeta (también los renders de producto sobre
+  // hormigón: construir_web.py los marca como ambiente).
   const img = foto
-    ? `<img src="${url(foto.ruta)}" alt="${esc(nombre)}"${foto.ambiente ? '' : ` style="${medida(foto)}"`} loading="lazy">`
+    ? `<img src="${url(foto.ruta)}" alt="${esc(nombre)}"${dims(foto)}${foto.ambiente ? '' : ` style="${medida(foto)}"`} loading="lazy" decoding="async">`
     : '';
   const clase = !foto ? ' cat-card-foto--vacia' : foto.ambiente ? ' cat-card-foto--ambiente' : '';
   return `<a class="cat-card" href="#${esc(enlace)}">

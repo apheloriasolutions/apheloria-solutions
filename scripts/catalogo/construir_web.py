@@ -84,9 +84,42 @@ def medidas_de(boton, medidas):
     return list(vistas.values())
 
 
+def con_fondo(ruta):
+    """Casi todas las fotos de producto van recortadas sobre blanco, pero los perfiles de
+    aluminio (y alguna más) son un render sobre hormigón: sobre la tarjeta blanca se veían
+    como un recuadro gris suelto, con margen alrededor. Esas se marcan como fotografía para
+    que llenen la tarjeta igual que una de ambiente.
+
+    Se mira un cuadrado en cada esquina: si no son blancas y tienen textura (el ruido del
+    hormigón), es un render con fondo. Los fondos lisos (los lineales sobre degradado gris)
+    no se tocan: recortados quedarían peor, lo suyo es exportarlos de nuevo sobre blanco."""
+    try:
+        from PIL import Image, ImageStat
+        with Image.open(os.path.join(RAIZ, ruta)) as im:
+            im = im.convert('RGB')
+            w, h = im.size
+            k = max(4, min(w, h) // 10)
+            cajas = ((0, 0, k, k), (w - k, 0, w, k), (0, h - k, k, h), (w - k, h - k, w, h))
+            medias = [ImageStat.Stat(im.crop(c)).mean for c in cajas]
+            texturas = sorted(ImageStat.Stat(im.crop(c).convert('L')).stddev[0] for c in cajas)
+    except OSError:
+        return False
+    blancas = sum(min(m) > 235 for m in medias)
+    return blancas == 0 and texturas[1] >= 3
+
+
+def marca_fondo(r):
+    if con_fondo(r['ruta']):
+        r['ambiente'] = True
+    return r
+
+
 def foto(d, tipo):
     f = (d or {}).get(tipo)
-    return {'ruta': f['ruta'], 'px': f['px']} if f else None
+    if not f:
+        return None
+    r = {'ruta': f['ruta'], 'px': f['px']}
+    return marca_fondo(r) if tipo == 'luminaria' else r
 
 
 def primera_foto(nodo, tipo):
@@ -127,7 +160,12 @@ def portada_de(nodo, textos, clave):
     if a_mano and os.path.exists(os.path.join(RAIZ, a_mano)):
         from PIL import Image
         with Image.open(os.path.join(RAIZ, a_mano)) as im:
-            return {'ruta': a_mano, 'px': list(im.size), 'ambiente': True}
+            # Igual que en hero_de: solo las fotografías llenan la tarjeta. Si la portada
+            # puesta a mano es una foto de producto (luminaria.jpg), va entera sobre blanco;
+            # antes se recortaba como si fuera de ambiente (el downlight ZEN de Interiores).
+            es_foto = '/portadas/' in a_mano or a_mano.endswith('/ambiente.jpg')
+            r = {'ruta': a_mano, 'px': list(im.size), 'ambiente': es_foto}
+            return r if es_foto else marca_fondo(r)
     return primera_foto(nodo, 'luminaria')
 
 
