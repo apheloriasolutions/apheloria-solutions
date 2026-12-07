@@ -30,7 +30,7 @@ PAGINAS = ['index.html', 'proyectos.html', 'productos.html', 'estudios.html', 'c
 CONFIGURACION = ['.htaccess', 'robots.txt', 'sitemap.xml']
 ICONOS = ['favicon.png', 'apple-touch-icon.png', 'logo.png', 'logo-icon.png',
           'og-apheloria.jpg']   # la vista previa al compartir en redes
-CARPETAS = ['css', 'js', 'images', 'fonts', 'documentos']   # documentos: PDF de Estudios Lumínicos
+CARPETAS = ['css', 'js', 'images', 'fonts']
 # los diccionarios de traducción, empaquetados desde data/*.json (i18n.js los carga
 # desde JavaScript, así que no aparecen enlazados en ningún HTML)
 ARCHIVOS_I18N = ['js/i18n-datos-en.js', 'js/i18n-datos-ar.js']

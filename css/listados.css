@@ -27,7 +27,6 @@
   color: var(--heading); letter-spacing: 0.15em; line-height: 1.05;
   text-transform: uppercase;
 }
-.projects-title em { font-style: normal; }
 .projects-count {
   font-family: 'Raleway', sans-serif;
   font-size: 0.7rem; color: var(--accent-text); font-weight: 300; letter-spacing: 0.15em;

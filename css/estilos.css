@@ -303,6 +303,13 @@ input:focus-visible, textarea:focus-visible {
 html[lang="ar-KW"] body {
   font-family: 'Tajawal', 'Inter', sans-serif;
 }
+/* El logo se coloca con desplazamientos fijos pensados de izquierda a derecha (ver
+   .nav-brand, .nav-logo-icon y .nav-brand-text). En árabe la barra se invierte y el
+   logo pasa a la derecha: sin darles la vuelta, el texto se metía hacia el centro,
+   encima del selector de idioma, y en el móvil se quedaba los toques. */
+html[dir="rtl"] .nav-brand { transform: translateX(57px); }
+html[dir="rtl"] .nav-logo-icon { transform: translate(-57px, calc(4px - 0.1cm)); }
+html[dir="rtl"] .nav-brand-text { transform: translateX(-19px); }
 html[dir="rtl"] .nav-right,
 html[dir="rtl"] .nav-links,
 html[dir="rtl"] .projects-filters,
@@ -375,4 +382,16 @@ html[dir="rtl"] footer {
 }
 @media (max-width: 640px) {
   .nav-brand-text { font-size: 1.05rem; }
+}
+
+/* Móviles muy estrechos (320 px, como el primer iPhone SE): logo, selector de idioma y
+   menú no cabían y el botón del menú quedaba cortado. El logo se coloca con dos
+   desplazamientos que se anulan (la caja -57 px, el icono +57 px) y su caja ocupa más
+   de lo que se ve: aquí se quitan y se deja el mismo hueco a mano, que se ve igual
+   pero ocupa 38 px menos. Va con el selector de árabe para pisar también su versión. */
+@media (max-width: 360px) {
+  nav { padding: 0 1rem; }
+  .nav-brand, html[dir="rtl"] .nav-brand { transform: none; gap: 0.6rem; }
+  .nav-logo-icon, html[dir="rtl"] .nav-logo-icon { transform: translateY(calc(4px - 0.1cm)); }
+  .nav-brand-text, html[dir="rtl"] .nav-brand-text { transform: none; font-size: 0.95rem; }
 }

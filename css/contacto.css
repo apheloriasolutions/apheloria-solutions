@@ -49,7 +49,13 @@
 .con-rgpd strong { font-weight: 500; color: var(--ink); }
 .con-enlace { color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--accent); }
 .con-enlace:hover { color: var(--ink); }
-.con-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* Trampa para robots: invisible pero en su sitio. Antes se escondía con left: -9999px,
+   y en árabe (derecha a izquierda) lo que queda a la izquierda sí cuenta como página:
+   medía más de 10.000 px de ancho y en el móvil el menú se salía de la pantalla. */
+.con-honeypot {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none;
+}
 .con-feedback {
   align-self: flex-end;
   font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 400;
