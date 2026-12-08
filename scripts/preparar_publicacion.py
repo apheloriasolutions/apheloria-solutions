@@ -24,7 +24,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, '_publicar')
 
 # ── qué se sube ───────────────────────────────────────────────────────────────
-PAGINAS = ['index.html', 'proyectos.html', 'productos.html', 'estudios.html', 'catalogo.html',
+PAGINAS = ['index.html', 'proyectos.html', 'productos.html', 'estudios.html', 'sistemas-control.html',
+           'catalogo.html',
            'contacto.html',
            'aviso-legal.html', 'politica-privacidad.html', 'politica-cookies.html', '404.html']
 CONFIGURACION = ['.htaccess', 'robots.txt', 'sitemap.xml']

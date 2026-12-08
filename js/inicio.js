@@ -92,6 +92,20 @@ function moverCortinas() {
     fondo.style.transform = 'translateY(' + (y - seccion.offsetTop) + 'px)';
   });
 }
-window.addEventListener('scroll', moverCortinas, { passive: true });
-window.addEventListener('resize', moverCortinas);
-moverCortinas();
+// Solo en pantallas grandes. En el móvil el navegador mueve la página por su cuenta y
+// avisa al código un poco después: la foto iba siempre tarde y se veía temblar. Allí
+// cada fondo baja con su sección como una imagen normal (ver css/inicio.css).
+const conCortina = window.matchMedia('(min-width: 901px)');
+function activarCortinas() {
+  if (conCortina.matches) {
+    window.addEventListener('scroll', moverCortinas, { passive: true });
+    window.addEventListener('resize', moverCortinas);
+    moverCortinas();
+  } else {
+    window.removeEventListener('scroll', moverCortinas);
+    window.removeEventListener('resize', moverCortinas);
+    cortinas.forEach(([fondo]) => { fondo.style.transform = ''; });
+  }
+}
+conCortina.addEventListener('change', activarCortinas);
+activarCortinas();

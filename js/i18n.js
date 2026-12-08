@@ -130,6 +130,46 @@
     'Envíanos los planos y cuéntanos qué necesitas. Estudiamos tu caso y te proponemos la mejor solución, sin compromiso.':'أرسل لنا المخططات وقول لنا شنو تحتاج. ندرس حالتك ونقترح عليك أفضل حل، بدون أي التزام.'
   });
 
+  // ── Sistemas de Control (sistemas-control.html) ──
+  Object.assign(translations.en, {
+    'Sistemas de Control':'Control Systems','Sistemas de Control — Apheloria Solutions':'Control Systems — Apheloria Solutions',
+    'Además de luminarias, gestionamos sistemas de control de iluminación. Especialistas en DALI: regulación, escenas, sensores y supervisión de cada punto de luz.':'As well as luminaires, we manage lighting control systems. DALI specialists: dimming, scenes, sensors and monitoring of every light point.',
+    'Página en construcción':'Page under construction','Control de iluminación':'Lighting control',
+    'Además de proporcionar luminarias, gestionamos diferentes sistemas de control de iluminación. Somos especialistas en DALI, el protocolo que permite regular, programar y supervisar cada punto de luz de una instalación.':'As well as supplying luminaires, we manage a range of lighting control systems. We specialise in DALI, the protocol that lets you dim, programme and monitor every light point in an installation.',
+    'Consultar un proyecto':'Discuss a project','Por qué DALI':'Why DALI',
+    'Qué aporta':'What it brings','La luz justa,':'The right light,','en cada momento':'at every moment',
+    'Una buena luminaria es solo la mitad del resultado. Con un sistema de control, la instalación se adapta al uso real de cada espacio: ahorra energía, alarga la vida de los equipos y es más cómoda para quien la utiliza.':'A good luminaire is only half the result. With a control system, the installation adapts to how each space is really used: it saves energy, extends the life of the equipment and is more comfortable for the people using it.',
+    'Regulación punto a punto':'Individual dimming','Cada luminaria o grupo de luminarias se regula por separado, sin cambiar el cableado.':'Each luminaire or group of luminaires is dimmed separately, without rewiring.',
+    'Escenas y horarios':'Scenes and schedules','Ambientes preparados para cada uso y encendidos programados según el calendario.':'Lighting moods ready for each use, and switching programmed to the calendar.',
+    'Sensores de presencia y luz natural':'Presence and daylight sensors','La luz se enciende cuando hay alguien y se atenúa cuando entra suficiente luz del día.':'Lights come on when someone is there and dim when enough daylight comes in.',
+    'Supervisión y mantenimiento':'Monitoring and maintenance','El sistema informa del estado de cada equipo y avisa de los fallos para actuar a tiempo.':'The system reports the status of every device and flags faults so they can be dealt with in time.',
+    'Especialistas en DALI':'DALI specialists','Un estándar abierto,':'An open standard,','sin depender de un fabricante':'with no tie to a single manufacturer',
+    'DALI (Digital Addressable Lighting Interface) es el protocolo digital de referencia para controlar la iluminación. Es un estándar internacional, de modo que equipos de distintas marcas se entienden entre sí y la instalación puede crecer o cambiar sin rehacerla.':'DALI (Digital Addressable Lighting Interface) is the leading digital protocol for lighting control. It is an international standard, so devices from different brands work together and the installation can grow or change without being rebuilt.',
+    'Norma internacional':'International standard','Equipos direccionables por línea':'Addressable devices per line','Grupos y 16 escenas por línea':'Groups and 16 scenes per line',
+    '2 hilos':'2 wires','Bus de control, sin polaridad':'Control bus, polarity-free',
+    'Estamos preparando esta sección':'We are preparing this section',
+    'Muy pronto encontrarás aquí más detalles: los equipos y soluciones de control que trabajamos y ejemplos de proyectos reales. Mientras tanto, cuéntanos qué necesitas y te asesoramos.':'More details are coming soon: the control equipment and solutions we work with, and examples of real projects. In the meantime, tell us what you need and we will advise you.',
+  });
+  Object.assign(translations.ar, {
+    'Sistemas de Control':'أنظمة التحكم','Sistemas de Control — Apheloria Solutions':'أنظمة التحكم — Apheloria Solutions',
+    'Además de luminarias, gestionamos sistemas de control de iluminación. Especialistas en DALI: regulación, escenas, sensores y supervisión de cada punto de luz.':'بالإضافة إلى وحدات الإنارة، ندير أنظمة التحكم بالإضاءة. متخصصين في DALI: تعتيم، ومشاهد، وحساسات، ومراقبة كل نقطة إضاءة.',
+    'Página en construcción':'الصفحة قيد الإنشاء','Control de iluminación':'التحكم بالإضاءة',
+    'Además de proporcionar luminarias, gestionamos diferentes sistemas de control de iluminación. Somos especialistas en DALI, el protocolo que permite regular, programar y supervisar cada punto de luz de una instalación.':'بالإضافة إلى توفير وحدات الإنارة، ندير أنظمة مختلفة للتحكم بالإضاءة. إحنا متخصصين في DALI، البروتوكول اللي يخليك تعتّم وتبرمج وتراقب كل نقطة إضاءة في المشروع.',
+    'Consultar un proyecto':'استشرنا في مشروعك','Por qué DALI':'ليش DALI',
+    'Qué aporta':'شنو يضيف','La luz justa,':'الإضاءة المناسبة،','en cada momento':'في كل وقت',
+    'Una buena luminaria es solo la mitad del resultado. Con un sistema de control, la instalación se adapta al uso real de cada espacio: ahorra energía, alarga la vida de los equipos y es más cómoda para quien la utiliza.':'وحدة الإنارة الزينة نص النتيجة بس. مع نظام التحكم، تتكيف الإنارة مع الاستخدام الفعلي لكل مساحة: توفّر الطاقة، وتطوّل عمر الأجهزة، وتكون أريح للي يستخدمها.',
+    'Regulación punto a punto':'تحكم بكل نقطة','Cada luminaria o grupo de luminarias se regula por separado, sin cambiar el cableado.':'كل وحدة إنارة أو مجموعة وحدات تنضبط بشكل مستقل، بدون تغيير التمديدات.',
+    'Escenas y horarios':'مشاهد وجداول زمنية','Ambientes preparados para cada uso y encendidos programados según el calendario.':'أجواء جاهزة لكل استخدام، وتشغيل مبرمج حسب الجدول.',
+    'Sensores de presencia y luz natural':'حساسات الحركة والضوء الطبيعي','La luz se enciende cuando hay alguien y se atenúa cuando entra suficiente luz del día.':'الإضاءة تشتغل لما يكون فيه أحد، وتخف لما يدخل ضوء النهار بشكل كافي.',
+    'Supervisión y mantenimiento':'المراقبة والصيانة','El sistema informa del estado de cada equipo y avisa de los fallos para actuar a tiempo.':'النظام يبلّغ عن حالة كل جهاز وينبّه على الأعطال عشان تتصرف بوقتها.',
+    'Especialistas en DALI':'متخصصين في DALI','Un estándar abierto,':'معيار مفتوح،','sin depender de un fabricante':'بدون الارتباط بمصنّع واحد',
+    'DALI (Digital Addressable Lighting Interface) es el protocolo digital de referencia para controlar la iluminación. Es un estándar internacional, de modo que equipos de distintas marcas se entienden entre sí y la instalación puede crecer o cambiar sin rehacerla.':'DALI (Digital Addressable Lighting Interface) هو البروتوكول الرقمي المرجعي للتحكم بالإضاءة. وهو معيار دولي، يعني الأجهزة من ماركات مختلفة تتفاهم مع بعض، والمشروع يقدر يكبر أو يتغير بدون ما تعيده من الأول.',
+    'Norma internacional':'معيار دولي','Equipos direccionables por línea':'جهاز قابل للعنونة في كل خط','Grupos y 16 escenas por línea':'مجموعة و16 مشهد في كل خط',
+    '2 hilos':'سلكين','Bus de control, sin polaridad':'خط تحكم بدون قطبية',
+    'Estamos preparando esta sección':'قاعدين نجهّز هالقسم',
+    'Muy pronto encontrarás aquí más detalles: los equipos y soluciones de control que trabajamos y ejemplos de proyectos reales. Mientras tanto, cuéntanos qué necesitas y te asesoramos.':'قريب بتلقى هني تفاصيل أكثر: أجهزة وحلول التحكم اللي نشتغل فيها وأمثلة من مشاريع حقيقية. لين ذاك الوقت، قول لنا شنو تحتاج ونعطيك المشورة.',
+  });
+
   const projectTranslations = {
     en: {
       'proj-tienda-1': ['Retail','Retail unit 1','Lighting for retail, combining two systems. Linear luminaires provide general light and uniformity throughout the sales area, while track spotlights illuminate the perimeter shelving, giving the products their own accent.'],

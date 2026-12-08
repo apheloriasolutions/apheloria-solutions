@@ -119,11 +119,16 @@ nav {
 }
 .nav-links a:hover { background: rgba(var(--ink-rgb),0.06); color: var(--ink); }
 .nav-links a.active { background: var(--beige); color: var(--ink); }
-/* Con «Estudios Lumínicos» el menú tiene cinco apartados: en pantallas medianas
-   se aprieta un poco para que no choque con el logo ni con Contacto. */
-@media (min-width: 901px) and (max-width: 1300px) {
+/* Con seis apartados (Estudios Lumínicos y Sistemas de Control) el menú en píldora solo
+   cabe por encima de 1150 px; por debajo se usa el menú de móvil (ver más abajo).
+   Entre medias se aprieta por tramos para no chocar con el logo ni con Contacto. */
+@media (min-width: 1151px) { .nav-links a { white-space: nowrap; } }
+@media (min-width: 1151px) and (max-width: 1440px) {
   .nav-links a { padding: 0.6rem 0.75rem; letter-spacing: 0.1em; font-size: 0.66rem; }
   .nav-brand-text { font-size: 1.15rem; letter-spacing: 0.12em; }
+}
+@media (min-width: 1151px) and (max-width: 1300px) {
+  .nav-links a { padding: 0.55rem 0.5rem; letter-spacing: 0.05em; font-size: 0.62rem; }
 }
 .nav-item { position: relative; }
 .nav-dropdown {
@@ -340,7 +345,7 @@ html[dir="rtl"] footer {
   text-align: right;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1150px) {
   .language-switcher { margin-inline-end: 0.1rem; }
   .language-switcher button { width: 1.8rem; height: 1.8rem; }
   html[dir="rtl"] .nav-links { right: 0; left: auto; transform: translateX(100%); }
@@ -355,7 +360,8 @@ html[dir="rtl"] footer {
   .nav-toggle { width: 38px; height: 38px; }
 }
 
-@media (max-width: 900px) {
+/* Menú de móvil: hasta 1150 px, porque los seis apartados no caben antes en la barra */
+@media (max-width: 1150px) {
   nav { padding: 0 1.5rem; }
   .nav-toggle { display: block; }
   .nav-links {
@@ -376,7 +382,9 @@ html[dir="rtl"] footer {
     background: transparent;
   }
   .nav-dropdown a { padding: 0.6rem 3rem; color: var(--heading); }
-  .nav-right { gap: 0.6rem; }
+  /* el menú sale de la barra (panel lateral): sin esto, lo de la derecha ocuparía su
+     hueco del centro y se vería en medio en pantallas anchas como una tablet */
+  .nav-right { gap: 0.6rem; grid-column: 3; }
   .nav-contact-btn { padding: 0.55rem 1.15rem; font-size: 0.6875rem; }
   .pagina { padding: 1.5rem; }
 }

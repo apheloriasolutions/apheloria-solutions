@@ -43,7 +43,23 @@ function cerrarMenu() {
   if (!navLinks) return;
   navLinks.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.nav-item.dropdown-open').forEach(i => i.classList.remove('dropdown-open'));
 }
+// Al pulsar un enlace del menú, se cierra. Los del desplegable de Productos solo cambian
+// el final de la dirección (productos.html#decorativas): la página no se recarga y el
+// menú móvil se quedaba abierto hasta pulsar la cruz. Se quita también el foco del
+// enlace, porque con él dentro el desplegable sigue a la vista (:focus-within).
+if (navLinks) {
+  navLinks.addEventListener('click', e => {
+    const enlace = e.target.closest('a');
+    if (!enlace) return;
+    cerrarMenu();
+    enlace.blur();
+  });
+}
+// Al volver atrás el navegador puede enseñar la página tal como se dejó, menú abierto
+// incluido: se cierra también entonces.
+window.addEventListener('pageshow', e => { if (e.persisted) cerrarMenu(); });
 
 // ── Desplegable "Productos": se cierra con un poco de margen para poder
 //    cruzar en diagonal hasta él sin que se cierre por el camino ──

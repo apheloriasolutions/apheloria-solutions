@@ -217,6 +217,11 @@ body.lista .hero-title-line:nth-child(2) { transition-delay: 0.28s; }
 
 @media (max-width: 900px) {
   .hero-dots { left: 1.5rem; }
+  /* Scroll sencillo en móvil: sin cortina (js/inicio.js no mueve los fondos) y con la
+     altura de pantalla con la barra del navegador visible (svh). Con dvh los bloques
+     cambiaban de tamaño al esconderse la barra y todo daba un saltito a mitad del gesto. */
+  .intro-section { min-height: calc(100svh - var(--nav-h) - var(--footer-h)); }
+  .hero-bg, .connector-bg, .nosotros-bg { will-change: auto; }
 }
 @media (max-width: 900px) {
   /* En vertical, "cover" se come los lados y deja fuera un foco. Se reduce la foto
